@@ -1,85 +1,42 @@
 # App Legal Risk Check
 
-A reusable agent skill for checking six legal risk areas in web apps and verifying practical technical fixes.
+[Deutsch](README.de.md) · [Instructions](SKILL.md) · [German/EU sources](references/german-law.md) · [Privacy](references/privacy.md) · [License](LICENSE)
 
-[Deutsch](README.de.md) · [Skill instructions](SKILL.md) · [Primary sources](references/legal-sources.md) · [MIT license](LICENSE)
-
-Use it when building an app, reviewing a launch, or changing a relevant feature. Every invocation accounts for all six areas, including a reason when something does not apply.
-
-| Area | What the agent checks |
-| --- | --- |
-| Signup / COPPA | Audience, relevant age and parental-consent flows, early data collection |
-| Remote fonts / privacy | Browser disclosures, licensed self-hosting, residual requests |
-| Session replay / CIPA | Activation, consent, withdrawal, sensitive-data masking |
-| Marketing / CAN-SPAM | Sender information, postal address, functional unsubscribe and suppression |
-| Subscriptions | Renewal disclosures, consent, confirmation, cancellation |
-| User uploads / DMCA | Relevant agent registration, public contacts, notice-handling processes |
-
-This is an instruction-only skill: no executable scanner, dependencies, telemetry, or required API keys. The host agent needs project access and appropriate tools to inspect code, test behavior, and verify current sources. It reports inaccessible settings or unperformed tests rather than claiming success.
-
-## Install in Codex
-
-Ask the built-in installer:
-
-```text
-Use $skill-installer to install the skill from
-https://github.com/MartinGeltl21/app-legal-risk-check
-The SKILL.md is at the repository root.
-```
-
-Or clone it into a personal skill directory. Requires Git; the target folder must not already exist.
-
-**macOS / Linux**
-
-```sh
-mkdir -p "$HOME/.agents/skills"
-git clone https://github.com/MartinGeltl21/app-legal-risk-check.git "$HOME/.agents/skills/app-legal-risk-check"
-```
-
-**Windows PowerShell**
-
-```powershell
-$skillRoot = Join-Path $env:USERPROFILE '.agents/skills'
-New-Item -ItemType Directory -Force -Path $skillRoot | Out-Null
-git clone https://github.com/MartinGeltl21/app-legal-risk-check.git (Join-Path $skillRoot 'app-legal-risk-check')
-```
-
-For project-only use, place the folder at `.agents/skills/app-legal-risk-check` inside your project. Avoid duplicate installations under the same skill name. If discovery does not refresh, restart Codex. See the [official skill documentation](https://learn.chatgpt.com/docs/build-skills).
+A project-aware Codex skill for auditing, drafting, implementing and testing legal pages and privacy controls. It follows actual product content, data access, providers and deployment settings, checks current primary sources and separates technical evidence from legal judgment. Germany and the EU are the main focus. The original six checks remain available for audience, fonts, replay, email, subscriptions and uploads.
 
 ## Use
 
-**Audit only**
+- Audit only — “Use $app-legal-risk-check to review this service under current German law. Do not edit files. Map actual data flows and report evidence and gaps.”
+- Implementation — “Use $app-legal-risk-check to create and integrate every applicable German and English legal page and control in this project. Check current law, test actual behavior with synthetic data, flag missing operator decisions and do not publish.”
 
-```text
-Use $app-legal-risk-check to audit this app. Do not edit files.
-Report all six areas with applicability, evidence, and remaining work.
+Supply the repository, target markets, intended deployment and approved operator facts if available. The agent should discover everything else it safely can. It must not infer a publishable address, contractual term or transfer mechanism. Incomplete sections stay in private drafts. High-risk or disputed legal conclusions require qualified review.
+
+Every open issue, including an unrun test, receives a [practical recommendation](references/remedies.md), implementation steps, responsible role, interim option and acceptance test. Audit-only requests receive the same advice without edits. The offline checker also emits recovery hints without printing submitted record values.
+
+## What this fork adds
+
+- A [project inventory](references/inventory.md) that follows features, access permissions and providers through to data deletion.
+- 18 baseline decisions and [project-specific pages](references/pages.md) such as an Impressum, privacy notice and withdrawal information where applicable.
+- Checks against source code, configuration and observed behavior. For example, if an address is missing, the skill recommends confirming the operator’s details, rejecting placeholders in production builds and testing every language version.
+
+## Install from this fork
+
+For a fresh install in the default Codex skills directory on macOS or Linux, run the command below. If you already have a copy, preserve any local changes and keep only one installation active.
+
+```sh
+git clone https://github.com/RNT56/app-legal-risk-check.git "$HOME/.codex/skills/app-legal-risk-check"
 ```
 
-**Audit and fix**
+Restart Codex and invoke `$app-legal-risk-check`.
 
-```text
-Use $app-legal-risk-check before launch. Implement applicable technical
-fixes, test the affected flows, and report any external steps I must complete.
-```
+## Local tests
 
-The skill responds in your language. Automatic selection is enabled for matching tasks, but host selection is not a guaranteed execution hook. Invoke it explicitly when you need the check to run. It respects audit-only requests and existing authorization boundaries.
+The helper scripts use Python 3.10+ and the standard library. They send no data. Run these commands from the skill directory. Replace `BUILD_IDENTIFIER` with the actual build under review. The `--init` command prints a blank record to standard output. Save it outside the repository and fill in the evidence before running the last command.
 
-## What you get
+    python3 -B scripts/test_check_release.py
+    python3 scripts/check_release.py --init --revision BUILD_IDENTIFIER
+    python3 scripts/check_release.py /private/path/review.json --revision BUILD_IDENTIFIER
 
-A six-row report with **checked**, **fixed and verified**, **action needed**, **unknown/unverified**, or **not applicable**, backed by code locations, settings, or runtime evidence. Relevant checks include fresh-session network requests, consent rejection/withdrawal, unsubscribe suppression, and sandbox checkout/cancellation.
+See [verification](references/verification.md) for private records and exit codes. A passing result means only that the supplied evidence is structurally consistent. The agent must inspect the project, check current sources, write native pages and examine actual runtime behavior. The skill does not publish on its own or offer a guarantee of legal compliance.
 
-## Scope and limitations
-
-This is a technical review aid, not legal advice or a compliance certification. Applicability depends on the product, users, markets, and facts. It does not blindly add age gates or calculate automatic fines from a viral post. The source reference is dated and requires current verification; it is not automatically maintained. Other legal obligations may apply outside these six areas.
-
-External source pages are references and remain subject to their respective terms. This project is independent and is not endorsed by OpenAI or any regulator.
-
-## Contributing
-
-Issues and pull requests are welcome. For legal corrections, include a primary source, jurisdiction, and effective date. For workflow changes, explain a concrete failure and how the change helps. Preserve all six areas, audit-only behavior, authorization boundaries, and explicit reporting of uncertainty. Keep the skill instruction-only unless a helper has a demonstrated benefit.
-
-Do not post credentials, customer records, or private legal documents in issues. Keep this README and [the German overview](README.de.md) consistent.
-
-## License
-
-[MIT](LICENSE). You may use, modify, and redistribute the skill, including commercially, subject to the license terms.
+Based on [MartinGeltl21/app-legal-risk-check](https://github.com/MartinGeltl21/app-legal-risk-check). Original MIT notice retained.

@@ -1,52 +1,47 @@
 # App Legal Risk Check
 
-Ein wiederverwendbarer Agent-Skill für sechs rechtliche Risikobereiche von Web-Apps und die Prüfung passender technischer Korrekturen.
+[English](README.md) · [Anleitung](SKILL.md) · [Rechtsquellen](references/german-law.md) · [Datenschutz](references/privacy.md) · [Lizenz](LICENSE)
 
-[English / vollständige Installationsanleitung](README.md) · [Skill](SKILL.md) · [Primärquellen](references/legal-sources.md) · [MIT-Lizenz](LICENSE)
+Der Skill prüft Websites und Apps anhand ihrer tatsächlichen Funktionen, Inhalte, Datenflüsse, Zugriffsrechte und Betriebsumgebung. Er erstellt und integriert die erforderlichen Rechtstexte und Bedienelemente im Projekt und prüft das Ergebnis. Der Schwerpunkt liegt auf Deutschland und der EU. Die sechs ursprünglichen Prüffelder bleiben erhalten.
 
-## Was wird geprüft?
+## Aufruf
 
-1. **Signup / COPPA:** Zielgruppe, Alters- und Elternfreigaben, frühe Datenerhebung.
-2. **Externe Fonts:** Browser-Datenübermittlung, lokales Hosting, verbleibende Anfragen.
-3. **Session Replay / CIPA:** Aktivierung, Einwilligung, Widerruf und Maskierung.
-4. **Marketing / CAN-SPAM:** Absender, Postanschrift, funktionierende Abmeldung und Versandsperre.
-5. **Abos:** Verlängerungsbedingungen, Zustimmung, Bestätigung und Kündigung.
-6. **Nutzer-Uploads / DMCA:** einschlägige Agentenregistrierung, Kontaktdaten und Meldeprozesse.
+**Nur prüfen**
 
-Jeder Aufruf behandelt alle sechs Bereiche. Nicht anwendbare Punkte werden begründet. Ergebnisse enthalten Status, Belege und konkrete Restaufgaben.
+> Nutze $app-legal-risk-check für dieses Projekt. Prüfe aktuelle Primärquellen und die tatsächlichen Datenflüsse. Ändere keine Dateien. Zeige Belege und offene Fragen.
 
-## Installation und Aufruf
+**Umsetzen und testen**
 
-In Codex eingeben:
+> Nutze $app-legal-risk-check und erstelle alle einschlägigen Rechtstexte und Funktionen auf Deutsch und Englisch. Integriere sie in die bestehenden Seiten, prüfe sie mit Testdaten und veröffentliche nichts.
 
-```text
-Nutze $skill-installer, um den Skill aus
-https://github.com/MartinGeltl21/app-legal-risk-check zu installieren.
-Die SKILL.md liegt im Repository-Stammverzeichnis.
+Zielmärkte, Betriebsumgebung und freigegebene Betreiberangaben helfen bei der Prüfung. Fehlende Angaben bleiben offen. Unvollständige Texte gehören in einen privaten Entwurf. Die Beurteilung schwieriger Einzelfragen erfordert qualifizierte rechtliche Prüfung.
+
+Für jeden offenen Punkt nennt der Skill eine [konkrete Empfehlung](references/remedies.md) mit Begründung, Umsetzung, Zuständigkeit, sicherer Zwischenlösung und überprüfbarem Ziel. Das gilt auch bei einer reinen Prüfung ohne Änderungen. Das lokale Prüfprogramm gibt zusätzlich Hinweise zur Fehlerbehebung aus, ohne eingegebene Werte anzuzeigen.
+
+## Was dieser Fork ergänzt
+
+- [Bestandsaufnahme](references/inventory.md) von Funktionen, Datenzugriffen und Dienstleistern bis zur Löschung.
+- 18 Ausgangsfragen und [projektbezogene Rechtstexte](references/pages.md) wie Impressum, Datenschutzerklärung und gegebenenfalls Widerrufsinformationen.
+- Abgleich von Quellcode, Konfiguration und tatsächlichem Verhalten. Fehlt etwa die Anschrift, empfiehlt der Skill, die Angabe bestätigen zu lassen, Platzhalter im Produktionsbuild abzuweisen und alle Sprachfassungen zu testen.
+
+## Installation aus diesem Fork
+
+Für eine neue lokale Installation im Standardverzeichnis von Codex unter macOS oder Linux folgendes Kommando ausführen. Bei einer bestehenden Installation zuerst eigene Änderungen sichern und nur eine Kopie aktiv lassen.
+
+```sh
+git clone https://github.com/RNT56/app-legal-risk-check.git "$HOME/.codex/skills/app-legal-risk-check"
 ```
 
-Alternativ stehen in der [englischen README](README.md#install-in-codex) Git-Befehle für Windows, macOS und Linux. Der Skill ist auf Englisch geschrieben, antwortet aber in deiner Sprache.
+Starte Codex neu und rufe `$app-legal-risk-check` auf.
 
-Nur prüfen:
+## Lokale Tests
 
-```text
-Nutze $app-legal-risk-check und prüfe alle sechs Bereiche meiner App.
-Ändere keine Dateien. Nenne Belege und offene Aufgaben.
-```
+Die Hilfsprogramme benötigen Python ab Version 3.10 und verwenden nur die Standardbibliothek. Sie senden keine Daten. Führe die Tests im Skill-Verzeichnis aus. Ersetze `BUILD_KENNUNG` durch die Kennung des geprüften Builds. `--init` schreibt eine leere Vorlage auf die Standardausgabe. Speichere sie außerhalb des Repositorys und ergänze die Nachweise vor der Prüfung.
 
-Prüfen und umsetzen:
+    python3 -B scripts/test_check_release.py
+    python3 scripts/check_release.py --init --revision BUILD_KENNUNG
+    python3 scripts/check_release.py /privater/pfad/review.json --revision BUILD_KENNUNG
 
-```text
-Nutze $app-legal-risk-check vor dem Launch. Behebe anwendbare technische
-Lücken, prüfe die betroffenen Abläufe und nenne notwendige externe Schritte.
-```
+Die [Prüfanleitung](references/verification.md) beschreibt den privaten Nachweis. Das Programm prüft dessen Struktur und Widersprüche. Es ersetzt weder die Prüfung des tatsächlich ausgelieferten Produkts noch die rechtliche Einzelfallprüfung. Eine rechtliche Garantie ist damit nicht verbunden.
 
-Die automatische Auswahl ist aktiviert, aber kein garantierter Ausführungshook. Für eine verlässliche Beauftragung den Skill ausdrücklich nennen. Der Skill enthält Anweisungen, keinen eigenständig laufenden Scanner.
-
-## Einordnung und Mitarbeit
-
-Technische Prüfhilfe, keine Rechtsberatung oder Compliance-Zertifizierung. Zielmärkte, Nutzer und konkrete Funktionen bestimmen die Anwendbarkeit. Keine pauschalen Altersfelder oder automatischen Strafen pro Nutzer. Die Quellen sind datiert und müssen bei Anwendung aktuell geprüft werden; weitere Pflichten können außerhalb dieser sechs Bereiche liegen.
-
-Issues und Pull Requests sind willkommen. Rechtliche Korrekturen bitte mit Primärquelle, Rechtsraum und Gültigkeitsdatum belegen; keine vertraulichen Daten veröffentlichen. Details unter [Contributing](README.md#contributing).
-
-Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+Grundlage ist [MartinGeltl21/app-legal-risk-check](https://github.com/MartinGeltl21/app-legal-risk-check). Die ursprüngliche MIT-Lizenz bleibt erhalten.

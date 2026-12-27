@@ -1,6 +1,6 @@
 interface:
-  display_name: "App Legal Risk Check"
-  short_description: "Review six app legal risks and verify technical fixes"
-  default_prompt: "Use $app-legal-risk-check to assess all six legal risk areas in this app and implement applicable technical fixes."
+  display_name: "App Legal Risk Check · Germany & EU"
+  short_description: "Draft and test German legal pages against real data flows"
+  default_prompt: "Use $app-legal-risk-check to map this project's data flows, verify current German and EU sources, create and test the applicable pages locally, and recommend a fix, interim option and verification for every open issue. Do not publish."
 policy:
   allow_implicit_invocation: true
